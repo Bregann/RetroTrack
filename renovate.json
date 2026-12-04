@@ -218,12 +218,12 @@
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": [
-      "on monday"
+      "on the first day of the month"
     ],
     "automerge": false,
     "commitMessageAction": "Refresh package-lock.json",
     "prBodyNotes": [
-      "Regenerates package-lock.json so dependencies-of-dependencies (where most npm vulnerabilities hide) get updated. If CI fails or the app misbehaves, just close this PR; next week's refresh will try again."
+      "Regenerates package-lock.json so dependencies-of-dependencies (where most npm vulnerabilities hide) get updated. If CI fails or the app misbehaves, just close this PR; next month's refresh will try again."
     ]
   },
   "prHourlyLimit": 0,
