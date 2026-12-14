@@ -4,6 +4,19 @@ on:
   push:
     branches:
       - master
+    # Nothing in the Docker image changes for these, so don't rebuild it
+    paths-ignore:
+      - "retrotrack.app/**"
+      - "retrotrack.rommanager/**"
+      - "renovate.json"
+      - "**/*.md"
+      - ".github/**"
+
+# One deploy per repo at a time. If several merges land while one is running,
+# GitHub keeps only the newest waiting run, so a burst of merges builds once.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
 
 jobs:
   build-and-publish:
@@ -24,3 +37,10 @@ jobs:
 
       - name: Push Docker image
         run: docker push 192.168.1.100:5000/retrotrackweb:latest
+
+      - name: Clean up old images and build cache
+        # Each build re-tags :latest, leaving the previous image dangling on the runner.
+        if: always()
+        run: |
+          docker image prune -f
+          docker builder prune -f --filter until=168h
