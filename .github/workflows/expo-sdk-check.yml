@@ -1,11 +1,12 @@
-# Weekly check of the Expo app's SDK. Renovate deliberately leaves Expo packages alone,
-# so this opens (or updates) a GitHub issue when the app needs updating and closes it
-# once everything is current. A new issue sends you a GitHub notification.
+# Daily check for a new major Expo SDK. Renovate leaves Expo packages alone, so this opens an
+# issue (labelled expo-updates) when a new SDK is out, and closes it once the app is on it.
+# ProjectMonitor shows the issue on its dashboard and sends a Telegram alert when it opens.
+# Packages behind the current SDK aren't reported: `npx expo install --fix` sorts those as part of an upgrade.
 name: Expo SDK check
 
 on:
   schedule:
-    - cron: '17 6 * * 1' # Mondays 06:17 UTC
+    - cron: '17 6 * * *' # Daily 06:17 UTC
   workflow_dispatch:
 
 permissions:
@@ -15,79 +16,54 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: retrotrack.app
     env:
       GH_TOKEN: ${{ github.token }}
       LABEL: expo-updates
+      APP_DIR: retrotrack.app
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 26
-          cache: npm
-          cache-dependency-path: retrotrack.app/package-lock.json
-      - run: npm ci
 
-      - name: Check Expo SDK and package versions
+      - name: Compare the app's Expo SDK with the latest
         id: check
         run: |
-          set +e
-          check=$(npx expo install --check 2>&1); rc=$?
-          set -e
-          current=$(node -p "require('expo/package.json').version")
+          # The installed version from the lock file, so no npm install is needed
+          current=$(node -p "require('./$APP_DIR/package-lock.json').packages['node_modules/expo'].version")
           latest=$(npm view expo version)
           cur_major=${current%%.*}; latest_major=${latest%%.*}
+          echo "Installed expo@$current (SDK $cur_major), latest expo@$latest (SDK $latest_major)"
 
-          body="$RUNNER_TEMP/body.md"
-          needed=false
-          {
-            echo "Weekly Expo check for \`retrotrack.app\` (installed: \`expo@$current\`)."
-            echo
-            if [ "$latest_major" -gt "$cur_major" ]; then
-              needed=true
-              echo "## New Expo SDK available: SDK $latest_major"
-              echo
-              echo "You're on SDK $cur_major. Read the upgrade guide first: https://expo.dev/changelog"
-              echo
-              echo '```bash'
-              echo "cd retrotrack.app"
-              echo "npx expo install expo@^$latest_major.0.0"
-              echo "npx expo install --fix"
-              echo '```'
-              echo
-            fi
-            if [ $rc -ne 0 ]; then
-              needed=true
-              echo "## Packages behind SDK $cur_major"
-              echo
-              echo '```'
-              echo "$check" | grep -E ' - expected version' || echo "$check" | tail -20
-              echo '```'
-              echo
-              echo "Fix with:"
-              echo
-              echo '```bash'
-              echo "cd retrotrack.app && npx expo install --fix"
-              echo '```'
-              echo
-            fi
-            echo "Test on a device and make a new build after updating. This issue closes itself once the app is up to date."
-          } > "$body"
-          echo "needed=$needed" >> "$GITHUB_OUTPUT"
-          cat "$body"
+          if [ "$latest_major" -gt "$cur_major" ]; then
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+            echo "title=Expo SDK $latest_major available for $APP_DIR" >> "$GITHUB_OUTPUT"
+            cat > "$RUNNER_TEMP/body.md" <<BODY
+          A new Expo SDK is out: **SDK $latest_major**. \`$APP_DIR\` is on SDK $cur_major (\`expo@$current\`).
+
+          Read the upgrade guide first: https://expo.dev/changelog
+
+          \`\`\`bash
+          cd $APP_DIR
+          npx expo install expo@^$latest_major.0.0
+          npx expo install --fix
+          \`\`\`
+
+          Test on a device and make a new build after upgrading. This issue closes itself once the app is on SDK $latest_major.
+          BODY
+          else
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Open, update or close the issue
+        env:
+          TITLE: ${{ steps.check.outputs.title }}
         run: |
-          gh label create "$LABEL" --color 4630EB --description "Expo SDK updates needed" --force
+          gh label create "$LABEL" --color 4630EB --description "New Expo SDK available" --force
           issue=$(gh issue list --label "$LABEL" --state open --json number --jq '.[0].number // empty')
           if [ "${{ steps.check.outputs.needed }}" = "true" ]; then
             if [ -n "$issue" ]; then
-              gh issue edit "$issue" --body-file "$RUNNER_TEMP/body.md"
+              gh issue edit "$issue" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
             else
-              gh issue create --title "Expo updates needed for retrotrack.app" --label "$LABEL" --body-file "$RUNNER_TEMP/body.md"
+              gh issue create --title "$TITLE" --label "$LABEL" --body-file "$RUNNER_TEMP/body.md"
             fi
           elif [ -n "$issue" ]; then
-            gh issue close "$issue" --comment "All Expo packages are up to date 🎉"
+            gh issue close "$issue" --comment "The app is on the latest Expo SDK 🎉"
           fi
