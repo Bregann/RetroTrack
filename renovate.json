@@ -91,7 +91,7 @@
       "automerge": false
     },
     {
-      "description": "Expo app: SDK-managed packages are listed on the Dependency Dashboard but get no PR unless you tick them. Prefer `npx expo install --fix` (see the expo-updates issue).",
+      "description": "Expo app: don't list minor and patch updates to SDK-managed packages. `npx expo install --fix` brings them in line during an SDK upgrade; new SDKs are announced by the Expo SDK check issue and ProjectMonitor.",
       "matchFileNames": [
         "retrotrack.app/**"
       ],
@@ -116,13 +116,10 @@
         "minor",
         "patch"
       ],
-      "groupName": "Expo SDK packages (same SDK)",
-      "groupSlug": "expo-sdk-patches",
-      "dependencyDashboardApproval": true,
-      "automerge": false
+      "enabled": false
     },
     {
-      "description": "Expo app: a new Expo SDK. Upgrade with `npx expo install expo@^<sdk>.0.0 && npx expo install --fix`, not by merging a Renovate PR.",
+      "description": "Expo app: a new Expo SDK. Upgrade with `npx expo install expo@^<sdk>.0.0 && npx expo install --fix`, not by merging a Renovate PR. The Expo SDK check issue (and ProjectMonitor) flags it too.",
       "matchFileNames": [
         "retrotrack.app/**"
       ],
