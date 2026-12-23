@@ -174,7 +174,12 @@
     "generateUpdatesFilesForAllChannels": false
   },
   "overrides": {
-    "node-gyp": "^13.0.0"
+    "node-gyp": "^13.2.0",
+    "tar": "^8.0.2",
+    "domutils": "^4.1.0",
+    "renderkid": {
+      "css-select": "^7.0.0"
+    }
   },
   "devEngines": {
     "runtime": {
