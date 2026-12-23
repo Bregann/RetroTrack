@@ -186,6 +186,13 @@
       "allowedVersions": "<10"
     },
     {
+      "description": "Hold sass below 2 until Next.js and sass-loader accept it (both have a peer range of sass ^1). Remove this rule then.",
+      "matchPackageNames": [
+        "sass"
+      ],
+      "allowedVersions": "<2"
+    },
+    {
       "description": "Expo app: hold ESLint below 10 until eslint-config-expo supports it (its bundled eslint-plugin-react crashes on ESLint 10). Remove this rule then.",
       "matchFileNames": [
         "retrotrack.app/**"
