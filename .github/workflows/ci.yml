@@ -72,7 +72,7 @@ jobs:
         run: npx expo install --check
 
   rom-manager:
-    name: Electron ROM manager (lint)
+    name: Electron ROM manager (lint, build)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -86,3 +86,4 @@ jobs:
           cache-dependency-path: retrotrack.rommanager/package-lock.json
       - run: npm ci --ignore-scripts
       - run: npm run lint
+      - run: npm run build

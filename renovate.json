@@ -36,13 +36,6 @@
       "automerge": true
     },
     {
-      "description": "Major updates get their own PR and always wait for review",
-      "matchUpdateTypes": [
-        "major"
-      ],
-      "automerge": false
-    },
-    {
       "description": ".NET major versions (SDK images, Microsoft.* packages) need manual review",
       "matchPackageNames": [
         "mcr.microsoft.com/dotnet/**",
@@ -57,21 +50,20 @@
       "automerge": false
     },
     {
-      "description": "Next.js minor releases can change behaviour, so review them",
+      "description": "Next.js majors get their own PR and wait for review (minors go in the auto-merged non-major group)",
       "matchPackageNames": [
         "next",
         "eslint-config-next",
         "@next/**"
       ],
       "matchUpdateTypes": [
-        "minor",
         "major"
       ],
       "groupName": "Next.js",
       "automerge": false
     },
     {
-      "description": "Electron and its build tooling: review and test the ROM manager by hand",
+      "description": "Electron and its build tooling get their own grouped PR, auto-merged when the ROM manager lint and build pass (majors wait for review)",
       "matchPackageNames": [
         "electron",
         "electron-builder",
@@ -79,16 +71,16 @@
         "electron-*"
       ],
       "groupName": "Electron",
-      "automerge": false
+      "automerge": true
     },
     {
-      "description": "Expo app: non-SDK packages get a grouped PR but are not auto-merged (the app is not auto-deployed)",
+      "description": "Expo app: non-SDK packages get their own grouped PR, auto-merged when the app CI passes (majors wait for review). Nothing ships until you build the app",
       "matchFileNames": [
         "retrotrack.app/**"
       ],
       "groupName": "mobile app dependencies",
       "groupSlug": "mobile-app",
-      "automerge": false
+      "automerge": true
     },
     {
       "description": "Expo app: don't list minor and patch updates to SDK-managed packages. `npx expo install --fix` brings them in line during an SDK upgrade; new SDKs are announced by the Expo SDK check issue and ProjectMonitor.",
@@ -224,6 +216,13 @@
       "prBodyNotes": [
         "EF Core is held on 10.x by a rule in renovate.json. Delete that rule in this PR and bump every Microsoft.EntityFrameworkCore* package (and dotnet-ef) to the same major, or the build will fail."
       ]
+    },
+    {
+      "description": "Major updates get their own PR and always wait for review. Kept last so no group rule above can auto-merge a major",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "automerge": false
     }
   ],
   "lockFileMaintenance": {
@@ -231,7 +230,7 @@
     "schedule": [
       "on the first day of the month"
     ],
-    "automerge": false,
+    "automerge": true,
     "commitMessageAction": "Refresh package-lock.json",
     "prBodyNotes": [
       "Regenerates package-lock.json so dependencies-of-dependencies (where most npm vulnerabilities hide) get updated. If CI fails or the app misbehaves, just close this PR; next month's refresh will try again."
