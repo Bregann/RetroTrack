@@ -36,6 +36,7 @@ export default function LoginPage() {
           type="button"
           className="window-ctrl-btn"
           title="Minimize"
+          aria-label="Minimize"
           onClick={() => handleWindowControl('window-minimize')}
         >
           ─
@@ -44,6 +45,7 @@ export default function LoginPage() {
           type="button"
           className="window-ctrl-btn window-ctrl-close"
           title="Close"
+          aria-label="Close"
           onClick={() => handleWindowControl('window-close')}
         >
           ✕

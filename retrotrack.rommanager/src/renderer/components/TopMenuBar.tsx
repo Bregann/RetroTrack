@@ -122,6 +122,7 @@ export default function TopMenuBar({ onLogout, onSyncLibrary, theme, onToggleThe
             type="text"
             placeholder="Search games..."
             className="search-input"
+            aria-label="Search games"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
           />
@@ -131,6 +132,7 @@ export default function TopMenuBar({ onLogout, onSyncLibrary, theme, onToggleThe
               className="search-clear-btn"
               onClick={() => onSearchChange('')}
               title="Clear search"
+              aria-label="Clear search"
             >
               ✕
             </button>
@@ -144,6 +146,7 @@ export default function TopMenuBar({ onLogout, onSyncLibrary, theme, onToggleThe
             type="button"
             className={`header-icon-btn ${openMenu === 'settings' ? 'active' : ''}`}
             title="Settings"
+            aria-label={hasUpdate ? 'Settings, update available' : 'Settings'}
             onClick={() => setOpenMenu(openMenu === 'settings' ? null : 'settings')}
           >
             ⚙️
@@ -180,6 +183,7 @@ export default function TopMenuBar({ onLogout, onSyncLibrary, theme, onToggleThe
             type="button"
             className="window-ctrl-btn"
             title="Minimize"
+            aria-label="Minimize"
             onClick={() => handleWindowControl('window-minimize')}
           >
             ─
@@ -188,6 +192,7 @@ export default function TopMenuBar({ onLogout, onSyncLibrary, theme, onToggleThe
             type="button"
             className="window-ctrl-btn"
             title="Maximize"
+            aria-label="Maximize"
             onClick={() => handleWindowControl('window-maximize')}
           >
             □
@@ -196,6 +201,7 @@ export default function TopMenuBar({ onLogout, onSyncLibrary, theme, onToggleThe
             type="button"
             className="window-ctrl-btn window-ctrl-close"
             title="Close"
+            aria-label="Close"
             onClick={() => handleWindowControl('window-close')}
           >
             ✕

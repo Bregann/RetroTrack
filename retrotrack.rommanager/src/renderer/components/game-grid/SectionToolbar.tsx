@@ -69,6 +69,8 @@ export default function SectionToolbar({ title, count, config, onConfigChange }:
             type="button"
             className={`st-view-btn ${config.mode === 'grid' ? 'active' : ''}`}
             title="Grid view"
+            aria-label="Grid view"
+            aria-pressed={config.mode === 'grid'}
             onClick={() => setMode('grid')}
           >
             ▦
@@ -77,6 +79,8 @@ export default function SectionToolbar({ title, count, config, onConfigChange }:
             type="button"
             className={`st-view-btn ${config.mode === 'list' ? 'active' : ''}`}
             title="List view"
+            aria-label="List view"
+            aria-pressed={config.mode === 'list'}
             onClick={() => setMode('list')}
           >
             ☰

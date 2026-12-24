@@ -22,9 +22,9 @@ export default function GameDetailCarousel({ images }: Props) {
 
   return (
     <div className="gd-section">
-      <h3 className="gd-section-title">Game Images</h3>
+      <h2 className="gd-section-title">Game Images</h2>
       <div className="gd-carousel">
-        <button type="button" className="gd-carousel-arrow gd-carousel-prev" onClick={prev}>
+        <button type="button" className="gd-carousel-arrow gd-carousel-prev" onClick={prev} aria-label="Previous image">
           ‹
         </button>
         <div className="gd-carousel-viewport">
@@ -37,7 +37,7 @@ export default function GameDetailCarousel({ images }: Props) {
             />
           </div>
         </div>
-        <button type="button" className="gd-carousel-arrow gd-carousel-next" onClick={next}>
+        <button type="button" className="gd-carousel-arrow gd-carousel-next" onClick={next} aria-label="Next image">
           ›
         </button>
       </div>
@@ -48,8 +48,9 @@ export default function GameDetailCarousel({ images }: Props) {
             type="button"
             className={`gd-carousel-thumb ${idx === carouselIdx ? 'active' : ''}`}
             onClick={() => setCarouselIdx(idx)}
+            aria-pressed={idx === carouselIdx}
           >
-            <img src={img.url} alt={img.label} className="gd-carousel-thumb-img" />
+            <img src={img.url} alt="" className="gd-carousel-thumb-img" />
             <span className="gd-carousel-thumb-label">{img.label}</span>
           </button>
         ))}

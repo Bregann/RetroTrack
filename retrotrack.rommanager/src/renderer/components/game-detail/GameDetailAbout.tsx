@@ -20,7 +20,7 @@ export default function GameDetailAbout({
   return (
     <>
       <div className="gd-section">
-        <h3 className="gd-section-title">About This Game</h3>
+        <h2 className="gd-section-title">About This Game</h2>
         <p className="gd-description">{description}</p>
       </div>
 

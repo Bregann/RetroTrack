@@ -71,12 +71,12 @@ export default function GameDetailActionBar({
         </span>
       </div>
       {totalCount > 0 && (
-        <div className="gd-action-stat clickable" onClick={onShowAchievements}>
+        <button type="button" className="gd-action-stat clickable" onClick={onShowAchievements}>
           <span className="gd-action-stat-label">Achievements</span>
           <span className="gd-action-stat-value">
             {unlockedCount}/{totalCount} ({achievementPct}%)
           </span>
-        </div>
+        </button>
       )}
     </div>
   );

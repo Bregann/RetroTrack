@@ -44,17 +44,21 @@ export default function AchievementOverlay({
     <div className="achievement-overlay-backdrop" onClick={onClose}>
       <div
         className="achievement-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="achievement-overlay-title"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="achievement-overlay-header">
           <div>
-            <h2>Achievements</h2>
+            <h2 id="achievement-overlay-title">Achievements</h2>
             <p className="achievement-overlay-subtitle">{gameTitle}</p>
           </div>
           <button
             type="button"
             className="achievement-overlay-close"
             onClick={onClose}
+            aria-label="Close achievements"
           >
             ✕
           </button>

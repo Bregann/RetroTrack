@@ -18,9 +18,9 @@ export default function GameDetailAchievementsPreview({
   return (
     <div className="gd-section">
       <div className="gd-section-header-row">
-        <h3 className="gd-section-title">
+        <h2 className="gd-section-title">
           Achievements ({unlockedCount} of {totalCount})
-        </h3>
+        </h2>
         <button type="button" className="gd-view-all-btn" onClick={onShowAll}>
           View All →
         </button>
