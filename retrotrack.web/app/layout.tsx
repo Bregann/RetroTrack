@@ -1,7 +1,7 @@
 import '@mantine/core/styles.css'
 import '@mantine/notifications/styles.css'
 
-import { ColorSchemeScript, MantineProvider, createTheme, mantineHtmlProps } from '@mantine/core'
+import { ColorSchemeScript, MantineProvider, mantineHtmlProps } from '@mantine/core'
 import { AuthProvider } from '@/context/authContext'
 import { Navbar } from '@/components/navigation/Navbar'
 import Providers from './providers'
@@ -11,6 +11,7 @@ import { Notifications } from '@mantine/notifications'
 import { Metadata } from 'next'
 import { Suspense } from 'react'
 import { absoluteUrl, jsonLdScript, SITE_NAME, SITE_URL } from '@/helpers/seo'
+import { mantineTheme } from '@/helpers/mantineTheme'
 
 const siteDescription = 'RetroTrack is a feature-rich achievement tracker for RetroAchievements. Track your progress, compare achievements, browse every console and build game playlists.'
 
@@ -102,24 +103,6 @@ const siteJsonLd = {
   ]
 }
 
-//override the background colour for mantine dark mode
-const theme = createTheme({
-  colors: {
-    dark: [
-      '#F3F4F6',
-      '#DFE2E6',
-      '#C3C7CD',
-      '#9BA1A9',
-      '#6E757E',
-      '#4A4F57',
-      '#2F333B',
-      '#23272E',
-      '#1D2026',
-      '#15171C'
-    ]
-  }
-})
-
 // Not async: the layout must not await anything, or it blocks the first byte
 // for every route. The navigation prefetch streams in via Suspense below.
 export default function RootLayout({
@@ -142,7 +125,7 @@ export default function RootLayout({
       </head>
       <body style={{ marginBottom: 20 }}>
         <Providers>
-          <MantineProvider defaultColorScheme="auto" theme={theme}>
+          <MantineProvider defaultColorScheme="auto" theme={mantineTheme}>
             <Notifications zIndex={9999} />
             <AuthProvider>
               <GameModalProvider>

@@ -55,7 +55,7 @@ export default function CreatePlaylistModal({ opened, onClose }: CreatePlaylistM
     onSuccess: () => {
       notificationHelper.showSuccessNotification(
         'Success',
-        `Playlist "${form.values.playlistName}" created successfully!`,
+        `Playlist "${form.values.playlistName.trim()}" created successfully!`,
         3000,
         <IconCheck />
       )
@@ -75,7 +75,7 @@ export default function CreatePlaylistModal({ opened, onClose }: CreatePlaylistM
     }
   })
 
-  const handleSubmit = async (values: CreatePlaylistFormData) => {
+  const handleSubmit = (values: CreatePlaylistFormData) => {
     setErrorMessage(null)
 
     // Trim the values before submitting
@@ -85,7 +85,8 @@ export default function CreatePlaylistModal({ opened, onClose }: CreatePlaylistM
       isPublic: values.isPublic
     }
 
-    await createPlaylistMutation.mutateAsync(trimmedValues)
+    // mutate, not mutateAsync: a failed save is shown by onError, and mutateAsync would also throw it unhandled
+    createPlaylistMutation.mutate(trimmedValues)
   }
 
   const handleClose = () => {

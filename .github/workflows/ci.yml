@@ -29,7 +29,7 @@ jobs:
       - run: dotnet build RetroTrack.sln --no-restore -c Release
 
   web:
-    name: Next.js site (lint, type-check, build)
+    name: Next.js site (lint, type-check, build, stories)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -47,6 +47,10 @@ jobs:
       - run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: 1
+      - name: Install Chromium for the story tests
+        run: npx playwright install --with-deps chromium
+      - name: Story tests (every Storybook story renders, passes its accessibility checks and its play steps)
+        run: npm test
 
   app:
     name: Expo app (lint, type-check, SDK versions)

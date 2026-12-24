@@ -1,0 +1,26 @@
+import { createTheme } from '@mantine/core'
+
+// The site's Mantine theme, shared by the root layout and Storybook. Overrides the background colours for dark mode
+export const mantineTheme = createTheme({
+  // Mantine's close buttons are only an icon, so give them a name screen readers can read out. Plain objects, not
+  // Component.extend: the layout builds the theme on the server, where Mantine's client components aren't loaded
+  components: {
+    Modal: { defaultProps: { closeButtonProps: { 'aria-label': 'Close' } } },
+    Drawer: { defaultProps: { closeButtonProps: { 'aria-label': 'Close' } } },
+    Notification: { defaultProps: { closeButtonProps: { 'aria-label': 'Close notification' } } },
+  },
+  colors: {
+    dark: [
+      '#F3F4F6',
+      '#DFE2E6',
+      '#C3C7CD',
+      '#9BA1A9',
+      '#6E757E',
+      '#4A4F57',
+      '#2F333B',
+      '#23272E',
+      '#1D2026',
+      '#15171C'
+    ]
+  }
+})

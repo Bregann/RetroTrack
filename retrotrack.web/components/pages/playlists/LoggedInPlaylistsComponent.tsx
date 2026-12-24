@@ -173,6 +173,7 @@ export default function LoggedInPlaylistsComponent() {
                     size="sm"
                     variant="subtle"
                     color="gray"
+                    aria-label="Clear search"
                     onClick={() => handleSearchChange('')}
                   >
                     <IconX size={14} />
