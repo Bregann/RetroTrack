@@ -8,7 +8,7 @@
 
   &:hover {
     box-shadow: 0 8px 25px light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.35));
-    border-color: light-dark(#1976d2, #74c0fc);
+    border-color: light-dark(#1565c0, #74c0fc);
   }
 }
 
@@ -63,12 +63,12 @@
       
       &:hover {
         background: light-dark(#e9ecef, #2c2e33);
-        color: light-dark(#1976d2, #74c0fc);
+        color: light-dark(#1565c0, #74c0fc);
       }
 
       &.sorted,
       &.sortedHeader {
-        color: light-dark(#1976d2, #74c0fc);
+        color: light-dark(#1565c0, #74c0fc);
         background: light-dark(#e3f2fd, #2c2e33);
       }
     }
@@ -101,7 +101,7 @@
 
     .sortedHeader & {
       opacity: 1;
-      color: light-dark(#1976d2, #74c0fc);
+      color: light-dark(#1565c0, #74c0fc);
     }
   }
 
@@ -243,7 +243,7 @@
     &:hover {
       border-color: #1976d2;
       background: light-dark(#e3f2fd, #2c2e33);
-      color: light-dark(#1976d2, #74c0fc);
+      color: light-dark(#1565c0, #74c0fc);
       transform: translateY(-1px);
     }
     

@@ -41,7 +41,7 @@
   
   &[data-variant="light"] {
     background: light-dark(#e3f2fd, #2c2e33);
-    color: light-dark(#1976d2, #74c0fc);
+    color: light-dark(#1565c0, #74c0fc);
     
     &:hover {
       background: light-dark(#bbdefb, #364248);
@@ -289,6 +289,6 @@
   
   &:hover {
     background: light-dark(#e3f2fd, #2c2e33);
-    border-color: light-dark(#1976d2, #74c0fc);
+    border-color: light-dark(#1565c0, #74c0fc);
   }
 }

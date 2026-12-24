@@ -1,4 +1,18 @@
-import { createTheme } from '@mantine/core'
+import { createTheme, type MantineColorsTuple } from '@mantine/core'
+import { readableColours } from './readableColours'
+
+const dark: MantineColorsTuple = [
+  '#F3F4F6',
+  '#DFE2E6',
+  '#C3C7CD',
+  '#9BA1A9',
+  '#6E757E',
+  '#4A4F57',
+  '#2F333B',
+  '#23272E',
+  '#1D2026',
+  '#15171C'
+]
 
 // The site's Mantine theme, shared by the root layout and Storybook. Overrides the background colours for dark mode
 export const mantineTheme = createTheme({
@@ -10,17 +24,9 @@ export const mantineTheme = createTheme({
     Notification: { defaultProps: { closeButtonProps: { 'aria-label': 'Close notification' } } },
   },
   colors: {
-    dark: [
-      '#F3F4F6',
-      '#DFE2E6',
-      '#C3C7CD',
-      '#9BA1A9',
-      '#6E757E',
-      '#4A4F57',
-      '#2F333B',
-      '#23272E',
-      '#1D2026',
-      '#15171C'
-    ]
-  }
+    // Mantine's shades for coloured text, dimmed text and buttons, made dark (or light) enough to meet WCAG AA contrast
+    // with the same hues. Dark text is checked against dark.6, the lightest dark surface (inputs, cards in cards)
+    ...readableColours(dark[6]),
+    dark,
+  },
 })
