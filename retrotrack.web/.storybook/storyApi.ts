@@ -1,0 +1,33 @@
+// What a story can answer an API request with, in `parameters.api`:
+//   'GET /api/chores/GetChores': { chores: [...] }             the response body
+//   'GET /api/chores/GetChores': apiError(500, 'Server down')  a failed request, with its message
+//   'GET /api/chores/GetChores': apiLoading                    a request that never finishes
+//   'POST /api/chores/AddChore': (request) => ({ ... })        worked out from the request
+// Keys are matched without regard to case, first with the query string and then without it.
+
+export interface ApiRequest {
+  method: string
+  endpoint: string
+  body: unknown
+}
+
+interface ApiErrorValue {
+  kind: 'apiError'
+  status: number
+  message: string
+}
+
+const loading = { kind: 'apiLoading' } as const
+
+export type ApiValue = unknown
+export type ApiMock = ApiValue | ((_request: ApiRequest) => ApiValue | Promise<ApiValue>)
+export type ApiMocks = Record<string, ApiMock>
+
+export const apiLoading = loading
+
+export const apiError = (status: number, message: string): ApiErrorValue => ({ kind: 'apiError', status, message })
+
+export const isApiError = (value: unknown): value is ApiErrorValue =>
+  typeof value === 'object' && value !== null && (value as { kind?: string }).kind === 'apiError'
+
+export const isApiLoading = (value: unknown): value is typeof loading => value === loading
