@@ -67,6 +67,8 @@ export default definePreview({
           // Much of the app's grey and coloured text falls short of WCAG AA contrast. Fixing that is a colour change of
           // its own; until then the contrast check shows in the panel only
           { id: 'color-contrast', enabled: false },
+          // React Native Web gives a sheet's backdrop aria-modal a moment before its dialog role, while it opens
+          { id: 'aria-allowed-attr', selector: '*:not([aria-modal]:not([role]))' },
         ],
       },
     },
