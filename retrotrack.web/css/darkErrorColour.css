@@ -1,0 +1,6 @@
+/* Mantine's dark error colour is red.8, a button shade, which is too dark to read as text on dark inputs and cards. Use
+   red's dark text shade instead, as other coloured text does. :root twice so it wins over Mantine's own variables
+   whatever order the stylesheets load in */
+:root:root[data-mantine-color-scheme='dark'] {
+  --mantine-color-error: var(--mantine-color-red-text);
+}
