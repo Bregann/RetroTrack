@@ -4,13 +4,15 @@ on:
   push:
     branches:
       - master
-    # Nothing in the Docker image changes for these, so don't rebuild it
+    # Nothing in the Docker images changes for these, so don't rebuild them
     paths-ignore:
       - "retrotrack.app/**"
       - "retrotrack.rommanager/**"
       - "renovate.json"
       - "**/*.md"
       - ".github/**"
+  # A "Run workflow" button on the Actions tab, to rebuild without a code change
+  workflow_dispatch:
 
 # One deploy per repo at a time. If several merges land while one is running,
 # GitHub keeps only the newest waiting run, so a burst of merges builds once.
@@ -20,27 +22,71 @@ concurrency:
 
 jobs:
   build-and-publish:
-    # Any self-hosted runner: the PC or Unraid, whichever is free
-    runs-on: self-hosted
+    # GitHub's own runners: free for public repos, and a fresh machine every run
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # Push to ghcr.io with this run's own token, which expires when the run ends
+      packages: write
+      # Record which workflow and commit built each image, so it can be checked later
+      attestations: write
+      id-token: write
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Build C# Docker image
-        run: docker build -f RetroTrack.Api/Dockerfile -t 192.168.1.100:5000/retrotrackapi:latest .
+      - name: Sign in to ghcr.io
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Push Docker image
-        run: docker push 192.168.1.100:5000/retrotrackapi:latest
-        
-      - name: Build Next.js Docker image
-        run: docker build -f retrotrack.web/Dockerfile -t 192.168.1.100:5000/retrotrackweb:latest ./retrotrack.web
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
-      - name: Push Docker image
-        run: docker push 192.168.1.100:5000/retrotrackweb:latest
+      - name: Build and push the API image
+        id: build_0
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: RetroTrack.Api/Dockerfile
+          push: true
+          # latest for Unraid, plus the commit so an older build can be found and rolled back to
+          tags: |
+            ghcr.io/bregann/retrotrackapi:latest
+            ghcr.io/bregann/retrotrackapi:sha-${{ github.sha }}
+          labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
+          # Reuse unchanged layers between runs, kept apart per image
+          cache-from: type=gha,scope=retrotrackapi
+          cache-to: type=gha,mode=max,scope=retrotrackapi
 
-      - name: Clean up old images and build cache
-        # Each build re-tags :latest, leaving the previous image dangling on the runner.
-        if: always()
-        run: |
-          docker image prune -f
-          docker builder prune -f --filter until=168h
+      - name: Record where retrotrackapi came from
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-name: ghcr.io/bregann/retrotrackapi
+          subject-digest: ${{ steps.build_0.outputs.digest }}
+          push-to-registry: true
+
+      - name: Build and push the Next.js image
+        id: build_1
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ./retrotrack.web
+          file: retrotrack.web/Dockerfile
+          push: true
+          # latest for Unraid, plus the commit so an older build can be found and rolled back to
+          tags: |
+            ghcr.io/bregann/retrotrackweb:latest
+            ghcr.io/bregann/retrotrackweb:sha-${{ github.sha }}
+          labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
+          # Reuse unchanged layers between runs, kept apart per image
+          cache-from: type=gha,scope=retrotrackweb
+          cache-to: type=gha,mode=max,scope=retrotrackweb
+
+      - name: Record where retrotrackweb came from
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-name: ghcr.io/bregann/retrotrackweb
+          subject-digest: ${{ steps.build_1.outputs.digest }}
+          push-to-registry: true
