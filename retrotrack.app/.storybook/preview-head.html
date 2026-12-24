@@ -1,0 +1,36 @@
+<!-- The story area fills the window -->
+<style>
+  html, body, #storybook-root { height: 100%; }
+
+  /* Modals fade in and out with CSS animations; stories show (and test) them settled */
+  *, *::before, *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+</style>
+<script>
+  // The app reads light or dark through React Native's useColorScheme, which react-native-web takes from this media
+  // query. It answers from window.__storyScheme instead, so the toolbar (and a story's globals) can switch it
+  (function () {
+    var realMatchMedia = window.matchMedia.bind(window)
+    var listeners = []
+    var query = '(prefers-color-scheme: dark)'
+    var darkQuery = {
+      media: query,
+      get matches() { return window.__storyScheme === 'dark' },
+      addListener: function (listener) { listeners.push(listener) },
+      removeListener: function (listener) { listeners = listeners.filter(function (l) { return l !== listener }) },
+      addEventListener: function (_type, listener) { listeners.push(listener) },
+      removeEventListener: function (_type, listener) { listeners = listeners.filter(function (l) { return l !== listener }) },
+      dispatchEvent: function () { return true },
+      onchange: null,
+    }
+    window.__storyScheme = 'dark'
+    window.__setStoryScheme = function (scheme) {
+      if (window.__storyScheme === scheme) { return }
+      window.__storyScheme = scheme
+      listeners.slice().forEach(function (listener) { listener({ matches: scheme === 'dark', media: query }) })
+    }
+    window.matchMedia = function (text) { return text === query ? darkQuery : realMatchMedia(text) }
+  })()
+</script>

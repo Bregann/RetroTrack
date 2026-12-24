@@ -126,7 +126,7 @@ export function GameActions({ gameId, gameTracked, playlistsWithoutGame }: Props
 
   const renderTrackButtonContent = () => {
     if (trackPending) {
-      return <ActivityIndicator size="small" color="#fff" />;
+      return <ActivityIndicator size="small" color="#fff" aria-label={gameTracked ? 'Untracking' : 'Tracking'} />;
     }
 
     const label = gameTracked ? '★ Tracked' : '☆ Track Game';
@@ -136,7 +136,7 @@ export function GameActions({ gameId, gameTracked, playlistsWithoutGame }: Props
 
   const renderPlaylistStatus = (playlist: PlaylistRow) => {
     if (pendingPlaylistId === playlist.id) {
-      return <ActivityIndicator size="small" color="#1976d2" />;
+      return <ActivityIndicator size="small" color="#1976d2" aria-label="Saving" />;
     }
 
     return (
@@ -148,7 +148,7 @@ export function GameActions({ gameId, gameTracked, playlistsWithoutGame }: Props
 
   const renderPlaylistList = () => {
     if (playlistsLoading) {
-      return <ActivityIndicator style={{ marginVertical: 24 }} size="large" color="#1976d2" />;
+      return <ActivityIndicator style={{ marginVertical: 24 }} size="large" color="#1976d2" aria-label="Loading playlists" />;
     }
 
     if (playlistRows.length === 0) {
@@ -164,6 +164,8 @@ export function GameActions({ gameId, gameTracked, playlistsWithoutGame }: Props
         {playlistRows.map((playlist) => (
           <TouchableOpacity
             key={playlist.id}
+            role="checkbox"
+            aria-checked={playlist.containsGame}
             style={gamePageStyles.sheetRow}
             activeOpacity={0.7}
             disabled={pendingPlaylistId !== null}
@@ -189,6 +191,10 @@ export function GameActions({ gameId, gameTracked, playlistsWithoutGame }: Props
     <>
       <View style={gamePageStyles.actionsRow}>
         <TouchableOpacity
+          role="button"
+          aria-label={gameTracked ? 'Tracked' : 'Track Game'}
+          aria-pressed={gameTracked}
+          aria-busy={trackPending}
           style={[gamePageStyles.actionButton, gameTracked && gamePageStyles.actionButtonActive]}
           activeOpacity={0.7}
           onPress={toggleTracked}
@@ -198,6 +204,7 @@ export function GameActions({ gameId, gameTracked, playlistsWithoutGame }: Props
         </TouchableOpacity>
 
         <TouchableOpacity
+          role="button"
           style={gamePageStyles.actionButton}
           activeOpacity={0.7}
           onPress={() => setPlaylistSheetOpen(true)}
@@ -206,8 +213,8 @@ export function GameActions({ gameId, gameTracked, playlistsWithoutGame }: Props
         </TouchableOpacity>
       </View>
 
-      <Modal visible={playlistSheetOpen} transparent animationType="slide" onRequestClose={closePlaylistSheet}>
-        <Pressable style={gamePageStyles.sheetBackdrop} onPress={closePlaylistSheet} />
+      <Modal visible={playlistSheetOpen} transparent animationType="slide" onRequestClose={closePlaylistSheet} aria-label="Add to playlist">
+        <Pressable role="button" aria-label="Close" style={gamePageStyles.sheetBackdrop} onPress={closePlaylistSheet} />
 
         <View style={[gamePageStyles.sheet, { paddingBottom: insets.bottom + 16 }]}>
           <View style={gamePageStyles.sheetHandle} />
@@ -216,7 +223,7 @@ export function GameActions({ gameId, gameTracked, playlistsWithoutGame }: Props
 
           {renderPlaylistList()}
 
-          <TouchableOpacity style={gamePageStyles.sheetDone} onPress={closePlaylistSheet}>
+          <TouchableOpacity role="button" style={gamePageStyles.sheetDone} onPress={closePlaylistSheet}>
             <Text style={gamePageStyles.actionButtonText}>Done</Text>
           </TouchableOpacity>
         </View>

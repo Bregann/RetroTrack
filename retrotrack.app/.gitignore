@@ -46,3 +46,7 @@ app-example
 credentials.json
 credentials/
 *.keystore
+
+# storybook
+storybook-static
+*storybook.log

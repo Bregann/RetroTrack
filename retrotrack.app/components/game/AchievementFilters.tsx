@@ -18,6 +18,8 @@ export function AchievementFilters({
   return (
     <View style={gamePageStyles.filterBar}>
       <TouchableOpacity
+        role="switch"
+        aria-checked={hideUnlocked}
         style={[gamePageStyles.filterChip, hideUnlocked && gamePageStyles.filterChipActive]}
         onPress={onToggleHideUnlocked}
       >
@@ -31,6 +33,8 @@ export function AchievementFilters({
         </Text>
       </TouchableOpacity>
       <TouchableOpacity
+        role="switch"
+        aria-checked={showProgressionOnly}
         style={[
           gamePageStyles.filterChip,
           showProgressionOnly && gamePageStyles.filterChipActive,
