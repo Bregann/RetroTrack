@@ -37,11 +37,13 @@ export default function PlaylistsSection({
   return (
     <div className="sidebar-section">
       <h3 className="sidebar-section-title sidebar-section-toggle">
-        <span
+        <button
+          type="button"
           className={`sidebar-chevron ${collapsed ? 'collapsed' : ''}`}
           onClick={onToggleCollapse}
-          style={{ cursor: 'pointer' }}
-        >▾</span>
+          aria-expanded={!collapsed}
+          aria-label={`${collapsed ? 'Expand' : 'Collapse'} RETROTRACK PLAYLISTS`}
+        >▾</button>
         <button
           type="button"
           className="sidebar-console-name"
@@ -71,6 +73,8 @@ export default function PlaylistsSection({
                 type="button"
                 className="sidebar-expand-btn"
                 onClick={() => togglePlaylist(pl.playlistId)}
+                aria-expanded={!!isExpanded}
+                aria-label={`${isExpanded ? 'Hide' : 'Show'} games in ${pl.name}`}
               >
                 <span className="sidebar-expand-icon">
                   {isExpanded ? '▾' : '▸'}

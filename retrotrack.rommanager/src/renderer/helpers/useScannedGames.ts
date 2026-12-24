@@ -61,6 +61,7 @@ export function useScannedGamesAsLibrary(): LibraryTrackedGame[] {
       percentageComplete: 0,
       highestAward: null,
       lastPlayedUtc: null,
+      isTracked: false,
     });
   }
   return result;

@@ -31,11 +31,13 @@ export default function TrackedGamesSection({
   return (
     <div className="sidebar-section">
       <h3 className="sidebar-section-title sidebar-section-toggle">
-        <span
+        <button
+          type="button"
           className={`sidebar-chevron ${collapsed ? 'collapsed' : ''}`}
           onClick={onToggleCollapse}
-          style={{ cursor: 'pointer' }}
-        >▾</span>
+          aria-expanded={!collapsed}
+          aria-label={`${collapsed ? 'Expand' : 'Collapse'} MY TRACKED GAMES`}
+        >▾</button>
         <button
           type="button"
           className="sidebar-console-name"

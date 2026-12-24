@@ -1,0 +1,7 @@
+/* The app fills a fixed Electron window and never scrolls the page (styles/_reset.scss). Storybook's canvas and docs
+   pages do need to scroll */
+html, body {
+  height: auto;
+  min-height: 100%;
+  overflow: auto;
+}

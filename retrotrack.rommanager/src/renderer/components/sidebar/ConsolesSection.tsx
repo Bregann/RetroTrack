@@ -22,11 +22,13 @@ export default function ConsolesSection({
   return (
     <div className="sidebar-section">
       <h3 className="sidebar-section-title sidebar-section-toggle">
-        <span
+        <button
+          type="button"
           className={`sidebar-chevron ${collapsed ? 'collapsed' : ''}`}
           onClick={onToggleCollapse}
-          style={{ cursor: 'pointer' }}
-        >▾</span>
+          aria-expanded={!collapsed}
+          aria-label={`${collapsed ? 'Expand' : 'Collapse'} CONSOLES`}
+        >▾</button>
         <button
           type="button"
           className="sidebar-console-name"
@@ -40,17 +42,17 @@ export default function ConsolesSection({
         <>
           {isLoading && <div className="sidebar-loading">Loading...</div>}
           {consoles.map((c) => (
-            <div
+            <button
+              type="button"
               key={c.consoleId}
               className={`sidebar-item ${selectedView === `console-${c.consoleId}` ? 'active' : ''}`}
               onClick={() => onSelectView(`console-${c.consoleId}`)}
-              style={{ cursor: 'pointer' }}
             >
-              <span className="sidebar-item-icon">
+              <span className="sidebar-item-icon" aria-hidden="true">
                 {getConsoleTypeIcon(c.consoleType)}
               </span>
               <span className="sidebar-console-name">{c.consoleName}</span>
-            </div>
+            </button>
           ))}
         </>
       )}

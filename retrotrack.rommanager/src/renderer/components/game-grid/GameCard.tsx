@@ -14,7 +14,7 @@ export default function GameCard({ game, onClick, onContextMenu }: GameCardProps
     <button type="button" className="game-card" onClick={onClick} onContextMenu={onContextMenu}>
       <div className="game-card-cover">
         {coverUrl
-          ? <img src={coverUrl} alt={game.title} />
+          ? <img src={coverUrl} alt="" />
           : <span className="game-card-cover-text">{game.title}</span>
         }
         {game.consoleName && (

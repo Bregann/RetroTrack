@@ -121,7 +121,7 @@ export default function GameGrid({ selectedView, onGameClick, onSelectView, sear
                 onClick={() => hasGames && onSelectView?.(`console-${c.consoleId}`)}
                 style={!hasGames ? { cursor: 'default' } : undefined}
               >
-                <span className="browse-card-icon">{getConsoleTypeIcon(c.consoleType)}</span>
+                <span className="browse-card-icon" aria-hidden="true">{getConsoleTypeIcon(c.consoleType)}</span>
                 <span className="browse-card-name">{c.consoleName}</span>
               </button>
             );
@@ -144,9 +144,9 @@ export default function GameGrid({ selectedView, onGameClick, onSelectView, sear
               className="browse-card"
               onClick={() => onSelectView?.(`playlist-${pl.playlistId}`)}
             >
-              <span className="browse-card-icon">{pl.icon}</span>
+              <span className="browse-card-icon" aria-hidden="true">📋</span>
               <span className="browse-card-name">{pl.name}</span>
-              <span className="browse-card-meta">{pl.gameIds.length} games</span>
+              <span className="browse-card-meta">{pl.gameIds.length} {pl.gameIds.length === 1 ? 'game' : 'games'}</span>
             </button>
           ))}
         </div>
