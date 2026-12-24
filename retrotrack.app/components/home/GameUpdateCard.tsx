@@ -18,6 +18,7 @@ export function GameUpdateCard({ game }: Props) {
 
   return (
     <TouchableOpacity
+      role="button"
       style={[homeStyles.updateCard, c && homeCompact.updateCard]}
       activeOpacity={0.7}
       onPress={() => router.navigate(`/game/${game.gameId}` as any)}

@@ -17,6 +17,7 @@ export function QuickLinks({ username, trackedGamesCount }: Props) {
   return (
     <View style={[homeStyles.quickLinksRow, isCompact && homeCompact.quickLinksRow]}>
       <TouchableOpacity
+        role="button"
         style={[homeStyles.quickLinkCard, isCompact && homeCompact.quickLinkCard]}
         activeOpacity={0.7}
         onPress={() => router.push('/(tabs)/profile')}
@@ -28,6 +29,7 @@ export function QuickLinks({ username, trackedGamesCount }: Props) {
         <Text style={[homeStyles.quickLinkLabel, isCompact && homeCompact.quickLinkLabel]}>Profile</Text>
       </TouchableOpacity>
       <TouchableOpacity
+        role="button"
         style={[homeStyles.quickLinkCard, isCompact && homeCompact.quickLinkCard]}
         activeOpacity={0.7}
         onPress={() => router.push('/(tabs)/tracked-games')}

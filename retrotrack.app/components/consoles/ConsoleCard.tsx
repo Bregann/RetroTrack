@@ -25,6 +25,7 @@ export function ConsoleCard({ data }: Props) {
 
   return (
     <TouchableOpacity
+      role="button"
       style={[consoleStyles.card, c && consoleCompact.card]}
       activeOpacity={0.7}
       onPress={() => router.navigate('/consoles/' + data.consoleId as any)}

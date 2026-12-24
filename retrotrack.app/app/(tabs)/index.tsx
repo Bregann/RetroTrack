@@ -55,7 +55,7 @@ export default function HomeScreen() {
       >
         {isLoading && (
           <View style={homeStyles.loadingContainer}>
-            <ActivityIndicator size="large" color="#1976d2" />
+            <ActivityIndicator size="large" color="#1976d2" aria-label="Loading" />
             <Text style={homeStyles.loadingText}>Loading your retro world...</Text>
           </View>
         )}
@@ -100,6 +100,8 @@ export default function HomeScreen() {
 
       {/* Floating update button */}
       <TouchableOpacity
+        role="button"
+        aria-busy={isUpdating}
         style={{
           position: 'absolute',
           bottom: insets.bottom + 20,
@@ -121,7 +123,7 @@ export default function HomeScreen() {
         onPress={requestUpdate}
         disabled={isUpdating}
       >
-        {isUpdating ? <ActivityIndicator size="small" color="#fff" /> : null}
+        {isUpdating ? <ActivityIndicator size="small" color="#fff" aria-label="Updating profile" /> : null}
         <Text style={{ fontSize: 14, fontWeight: '700', color: '#fff' }}>
           {isProcessing ? 'Updating...' : isUpdating ? 'Requesting...' : 'Update Profile'}
         </Text>

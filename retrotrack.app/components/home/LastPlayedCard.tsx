@@ -18,6 +18,7 @@ export function LastPlayedCard({ game }: Props) {
 
   return (
     <TouchableOpacity
+      role="button"
       style={[homeStyles.lastPlayedCard, c && homeCompact.lastPlayedCard]}
       activeOpacity={0.7}
       onPress={() => router.navigate('/game/' + game.gameId as any)}

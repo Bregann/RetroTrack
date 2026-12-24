@@ -30,4 +30,7 @@ export const apiError = (status: number, message: string): ApiErrorValue => ({ k
 export const isApiError = (value: unknown): value is ApiErrorValue =>
   typeof value === 'object' && value !== null && (value as { kind?: string }).kind === 'apiError'
 
-export const isApiLoading = (value: unknown): value is typeof loading => value === loading
+// By its kind, not by identity: Storybook deep-merges a story's parameters into its meta's, so a story that overrides a
+// meta-level response with apiLoading gets a copy of it
+export const isApiLoading = (value: unknown): value is typeof loading =>
+  typeof value === 'object' && value !== null && (value as { kind?: string }).kind === 'apiLoading'

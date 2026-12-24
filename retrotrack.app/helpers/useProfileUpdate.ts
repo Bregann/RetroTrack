@@ -1,4 +1,4 @@
-import { useRef, useState, useCallback } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert } from 'react-native';
 import { useQueryClient } from '@tanstack/react-query';
 
@@ -11,6 +11,13 @@ export function useProfileUpdate() {
   const [state, setState] = useState<UpdateState>('idle');
   const queryClient = useQueryClient();
   const intervalRef = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  // Stop polling when the screen goes away, or it carries on in the background for up to five minutes
+  useEffect(() => () => {
+    clearInterval(intervalRef.current);
+    clearTimeout(timeoutRef.current);
+  }, []);
 
   const cleanup = () => {
     if (intervalRef.current) {
@@ -54,7 +61,7 @@ export function useProfileUpdate() {
       }, 3000);
 
       // Safety timeout after 5 minutes
-      setTimeout(() => {
+      timeoutRef.current = setTimeout(() => {
         if (intervalRef.current) {
           cleanup();
           Alert.alert('Update Timeout', 'The update is taking longer than expected. Check back shortly.');
