@@ -218,6 +218,20 @@
       ]
     },
     {
+      "description": "ROM manager: don't update overridden packages within their range. Renovate does it with `npm install <pkg>@<version>`, which makes the package a direct dependency and clashes with its override (EOVERRIDE). Their ranges (e.g. tar ^8.0.2) already allow newer versions, which the lock file refresh brings in. Majors still get a PR.",
+      "matchFileNames": [
+        "retrotrack.rommanager/**"
+      ],
+      "matchDepTypes": [
+        "overrides"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "enabled": false
+    },
+    {
       "description": "Major updates get their own PR and always wait for review. Kept last so no group rule above can auto-merge a major",
       "matchUpdateTypes": [
         "major"
